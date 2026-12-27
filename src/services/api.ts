@@ -62,12 +62,12 @@ export const api = {
     }),
 
   removeFromWatchlist: (symbol: string) =>
-    request<{ success: boolean }>(`/watchlist/${encodeURIComponent(symbol)}`, {
+    request<{ success: boolean }>(`/api/watchlist/${encodeURIComponent(symbol)}`, {
       method: "DELETE",
     }),
 
   getBrief: (date?: string) =>
     request<BriefResponse>(
-      `/brief${date ? `?date=${encodeURIComponent(date)}` : ""}`
+      `/api/brief${date ? `?date=${encodeURIComponent(date)}` : ""}`
     ),
 };
