@@ -6,7 +6,8 @@ export interface Instrument {
 }
 
 export interface BriefFlag {
-  level: "info" | "warning" | "danger";
+  level: string;
+  type: string;
   message: string;
 }
 
