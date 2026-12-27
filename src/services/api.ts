@@ -29,8 +29,9 @@ export interface BriefResponse {
   cards: BriefCardData[];
 }
 
-const API_URL =
-  import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+// const API_URL =
+//   import.meta.env.VITE_API_URL || "http://localhost:5000/api";
+const API_URL = `${import.meta.env.VITE_API_URL}/api`;
 
 async function request<T>(path: string, options?: RequestInit): Promise<T> {
   const response = await fetch(`${API_URL}${path}`, {
@@ -51,23 +52,23 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  getInstruments: () => request<Instrument[]>("/api/instruments"),
+  getInstruments: () => request<Instrument[]>("/instruments"),
 
-  getWatchlist: () => request<Instrument[]>("/api/watchlist"),
+  getWatchlist: () => request<Instrument[]>("/watchlist"),
 
   addToWatchlist: (symbol: string) =>
-    request<Instrument>("/api/watchlist", {
+    request<Instrument>("/watchlist", {
       method: "POST",
       body: JSON.stringify({ symbol }),
     }),
 
   removeFromWatchlist: (symbol: string) =>
-    request<{ success: boolean }>(`/api/watchlist/${encodeURIComponent(symbol)}`, {
+    request<{ success: boolean }>(`/watchlist/${encodeURIComponent(symbol)}`, {
       method: "DELETE",
     }),
 
   getBrief: (date?: string) =>
     request<BriefResponse>(
-      `/api/brief${date ? `?date=${encodeURIComponent(date)}` : ""}`
+      `/brief${date ? `?date=${encodeURIComponent(date)}` : ""}`
     ),
 };
