@@ -6,9 +6,8 @@ export interface Instrument {
 }
 
 export interface BriefFlag {
-  type: string;
+  level: "info" | "warning" | "danger";
   message: string;
-  // agar BriefCard.tsx mein aur fields use ho rahe hain toh add karein
 }
 
 export interface BriefCardData {
