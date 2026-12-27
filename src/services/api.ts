@@ -51,12 +51,12 @@ async function request<T>(path: string, options?: RequestInit): Promise<T> {
 }
 
 export const api = {
-  getInstruments: () => request<Instrument[]>("/instruments"),
+  getInstruments: () => request<Instrument[]>("/api/instruments"),
 
-  getWatchlist: () => request<Instrument[]>("/watchlist"),
+  getWatchlist: () => request<Instrument[]>("/api/watchlist"),
 
   addToWatchlist: (symbol: string) =>
-    request<Instrument>("/watchlist", {
+    request<Instrument>("/api/watchlist", {
       method: "POST",
       body: JSON.stringify({ symbol }),
     }),
